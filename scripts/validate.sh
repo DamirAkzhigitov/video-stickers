@@ -16,6 +16,11 @@ fi
 
 fail=0
 
+# GNU stat -c is absent on macOS; wc -c is the same byte count on both.
+file_bytes() {
+  wc -c < "$1" | tr -d '[:space:]'
+}
+
 check_one() {
   local file="$1"
   local errors=()
@@ -26,7 +31,7 @@ check_one() {
   fi
 
   local size codec audio w h duration fps pix_fmt alpha_mode
-  size=$(stat -c%s "$file")
+  size=$(file_bytes "$file")
   codec=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file")
   audio=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$file" || true)
   w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$file")

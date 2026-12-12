@@ -132,8 +132,6 @@ For every file in `dist/`, check:
 5. `/publish` and pick a unique short name.
 6. Share `https://t.me/addstickers/<short_name>`.
 
-Keep a local manifest (`pack.yaml`) so emoji assignments are not only in the bot chat.
-
 ---
 
 ## 5. Proposed repo layout
@@ -143,7 +141,6 @@ Create these when we leave planning:
 ```
 Stickers/
   PLAN.md                 # this file
-  pack.yaml               # title, short name, sticker → emoji map
   source/                 # masters (mov, png sequence, blend, aep)
   dist/                   # final .webm files only
   scripts/
@@ -178,7 +175,7 @@ Do not commit huge raw captures if we can avoid it. Prefer source project files 
 
 ## 8. Next action
 
-**Choose the pack concept**, then we fill `pack.yaml` and start source art.
+**Choose the pack concept**, then start source art.
 
 Reply with:
 

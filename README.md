@@ -34,7 +34,6 @@ Suggested emoji: 😏
 source/     masters (mp4/mov/…)
 dist/       final .webm stickers
 scripts/    encode.sh, validate.sh
-pack.yaml   sticker list and emoji
 PLAN.md     original pack plan
 ```
 
@@ -43,7 +42,7 @@ PLAN.md     original pack plan
 ## Add another sticker
 
 1. Put the master in `source/`, short name, no spaces (`wave.mp4`).
-2. If the clip is longer than 3s, pick a start time for the best 2.9s, or omit `--start` to take the beginning.
+2. If the clip is longer than 2.90s, the encode keeps the ending. Pass `--start` only to override that.
 3. Encode and check:
 
 ```bash
@@ -53,8 +52,7 @@ scripts/encode.sh source/wave.mp4 dist/wave.webm
 scripts/validate.sh dist/wave.webm
 ```
 
-4. Add a row in `pack.yaml`.
-5. In Telegram, open [@Stickers](https://t.me/Stickers) and send the new `.webm` into the existing video pack (or `/newvideo` for a new pack).
+4. In Telegram, open [@Stickers](https://t.me/Stickers) and send the new `.webm` into the existing video pack (or `/newvideo` for a new pack).
 
 `encode.sh` scales so one side is exactly 512, caps duration at 2.90s, strips audio, forces VP9 + alpha, and raises CRF until the file is ≤ 256 KB.
 
